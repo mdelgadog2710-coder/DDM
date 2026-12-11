@@ -11,6 +11,7 @@ export const MIGRACIONES = [
   "supabase/migrations/0004_resolucion.sql",
   "supabase/migrations/0005_permisos_carga.sql",
   "supabase/migrations/0006_quitar_permiso_servicio.sql",
+  "supabase/migrations/0007_segmentos_calidad.sql",
 ];
 
 export async function baseVacia() {

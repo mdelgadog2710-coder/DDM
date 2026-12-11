@@ -177,7 +177,10 @@ for (let i = 1; i <= N_PERSONAS; i++) {
   };
   if (perfil === "potencial") {
     p.tarjeta = false; // sin compras: una tarjeta sin tickets no aparecería en ninguna fuente
-    if (!p.cuentaWeb && !p.vaAEventos) (azar(0.5) ? (p.cuentaWeb = true) : (p.vaAEventos = true));
+    if (!p.cuentaWeb && !p.vaAEventos) {
+      if (azar(0.5)) p.cuentaWeb = true;
+      else p.vaAEventos = true;
+    }
   }
   if (p.cuentaWeb && !p.email) p.email = emailNuevo(n.nombre, n.a1); // una cuenta web exige email
   if (p.tarjeta && !p.telefono) p.telefono = telefonoNuevo(); // la tarjeta se da de alta con móvil
