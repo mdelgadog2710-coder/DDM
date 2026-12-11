@@ -115,3 +115,35 @@ a mano. Hay que declararlo en el registro de IA.
 - Confirmar en Google Maps que no existe una "Librería Guindalera" real.
 - Verificar en el BOE el límite de descuento de la ley del precio fijo del libro.
 - Guion del vídeo: al final, con todo lo demás terminado.
+
+---
+
+## 8. Hallazgos durante la construcción (11 dic 2026)
+
+Material para el log de IA, el plan de activación y el README. Cada punto dice **qué lo detectó**.
+
+**Errores de Claude detectados por las pruebas o por la revisión**
+- Las horas de los eventos ("2024-03-18 19:00") se guardaban como UTC, no como hora de Madrid (1–2 h de error). Detectado al preparar la carga; corregido en `csv-a-sql.mjs` y en el cargador, con prueba (`las horas de los eventos se guardan como hora de Madrid`).
+- La prueba del grupo de control falló: suponía que entraría bastante gente en el disparador y entran 3 personas. No era un fallo de código sino de supuesto: se cambió la prueba para medir el reparto (~10 %) sobre todas las personas y sagas.
+- El código de ficha "LG-00220" se confundía con el nº de tarjeta de socio "LG-100045". Detectado mirando la captura de la ficha. Ahora el código del CRM es "CRM-00220".
+- El panel decía que cada venta anónima "es una persona que no conocemos": falso, puede ser un socio que no enseñó la tarjeta. Corregido.
+- Los pedidos web mostraban "00:00" porque la fuente solo trae el día. Ahora se muestra solo la fecha.
+
+**Decisiones técnicas**
+- Carga de datos: sin clave secreta (el usuario no quiso darla). La base descarga los CSV inventados desde `/datos/*.csv` de la propia web con la extensión `http`, que se instala solo para la carga y se quita al final (`supabase/seed/cargar_desde_web.sql`). Prueba: `tests/carga-web.test.mjs` (mismas filas que el seed, y repetirla no duplica).
+- Comprobación independiente: `npm run verificar-supabase` compara Supabase con la base de pruebas local usando solo la clave pública, y comprueba que esa clave no puede escribir ni lanzar `resolver()` (HTTP 401). Resultado: todo coincide.
+- Los números de ficha en Supabase empiezan en 8: la prueba de etapas de la migración 0001 consumió 1–7 aunque se deshizo (las secuencias no retroceden). No afecta a nada; por eso las pruebas comparan recuentos, no números.
+- La traducción de segmento (JSON) a consulta está en la base (`audiencia(def)`, migración 0007), no en la web: el permiso se filtra "en el fondo de la consulta", como pide la guía, y no hay forma de saltárselo desde la web.
+- Índices: el asesor de rendimiento de Supabase sugiere 11 índices en claves ajenas (nivel INFO). `v_lector` completa tarda 54 ms; con 600 fichas no aportan nada. Decisión consciente: no añadirlos ahora.
+- Desviación de la guía: normalización y resolución en SQL (dentro de la base), no en TypeScript. Motivo: se ejecutan donde están los datos, de forma incremental e idempotente, y la clave pública no puede escribir.
+
+**Hallazgos de negocio (para decidir con el usuario)**
+- **Segmento 2 choca con el permiso.** 134 personas solo compran en tienda y no tenemos su email, pero solo **12** tienen algún permiso (SMS). Las otras 122 no pueden estar en ninguna audiencia exportable: con ellas solo se puede hablar en caja. El segmento guardado es el de 12 (invitación por SMS a darse de alta con email); lo de caja es un proceso, no una audiencia.
+- **El disparador de saga es pequeño.** Crónicas del Relojero 5 (15 dic): 17 compraron el tomo 4 → 10 sin permiso, 4 con ficha por revisar → entran 3. Un grupo de control de un solo lanzamiento no demuestra nada: hay que medir sumando todos los lanzamientos del año. Revisar las 4 fichas marcadas antes del 15 de diciembre ampliaría la audiencia.
+- **El 56 % de los tickets de caja (525 de 937) son anónimos.** Es el mayor agujero de datos del negocio; refuerza la acción "identificarse como socio antes de pagar".
+- Solo el 40,6 % de las personas (241 de 594) tiene permiso de contacto: es el techo real de cualquier campaña.
+
+**Pendiente**
+- README para responsable de marketing, página del modelo de datos (con las 5 pasadas y sus cifras), log de IA, plan de activación como documento.
+- gitleaks sobre el historial antes de hacer público el repositorio; probar la URL en una ventana privada del móvil del usuario.
+- El usuario: reescribir `docs/decision.md` con sus palabras, comprobar "Librería Guindalera" en Google Maps, verificar la ley del precio fijo del libro en el BOE antes de mencionarla.
