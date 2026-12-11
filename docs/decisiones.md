@@ -90,13 +90,18 @@ Las que se han corregido tras la revisión de Claude lo indican.
 | Tickets anónimos | Se quedan en la fuente de caja, sin enlace; solo se cuentan. |
 | ¿Cuenta inscribirse a un evento? | Solo cuenta la **asistencia**. |
 
-**Pendiente de confirmar (contradicción detectada en la revisión):** el autor
-propone que quien quiera comunicaciones distintas se haga **dos cuentas**. Pero
-con la regla de identidad (pasada 3: mismo teléfono con emails distintos → se
-fusiona), dos cuentas con el mismo móvil acaban en **una sola persona**. Tampoco
-cuadra con la decisión 5b (guardar los dos emails "porque quizá quiere
-comunicaciones distintas"), ya que el consentimiento es por canal y no por
-dirección.
+**Contradicción detectada en la revisión y resuelta por el autor:** al principio
+se propuso que quien quisiera comunicaciones distintas se hiciera **dos
+cuentas**. Con la regla de identidad (pasada 3: mismo teléfono con emails
+distintos → se fusiona), esas dos cuentas acaban en una sola persona, así que no
+servía. **Regla final:** una persona es una ficha; todos sus emails y teléfonos
+reciben lo mismo; quien quiera menos comunicaciones retira el permiso de un
+canal (email o SMS).
+
+**Asistencia a eventos (interpretación confirmada):** aparece en la ficha y
+cuenta como actividad (no se considera inactivo a quien solo va a eventos),
+pero **las etapas dependen solo de las compras**: quien va a eventos y nunca
+compra sigue en "Potencial".
 
 ## Origen del modelo
 
