@@ -59,9 +59,10 @@ Las que se han corregido tras la revisión de Claude lo indican.
   engancharse, el segundo se enganchó y se fue. Requieren acciones distintas.
 - "Ocasional" se añadió tras la revisión: sin ella, alguien con 2 compras en 8
   meses no cabía en ninguna etapa.
-- Pendiente de concretar: cómo sabemos que alguien "fue habitual" en el pasado
-  (por ejemplo, si alguna vez cumplió la regla de habitual en cualquier ventana
-  de 6 meses).
+- "Fue habitual" se calcula como **3 o más compras en total, en cualquier
+  momento** (decisión del autor; es la opción más simple). Consecuencia que hay
+  que poder explicar: quien compró 3 libros repartidos en varios años y lleva 9
+  meses sin comprar aparece como Dormido aunque nunca compró con frecuencia.
 
 ## 5. Regla de identidad: casos difíciles
 
@@ -79,10 +80,33 @@ Las que se han corregido tras la revisión de Claude lo indican.
 | Solo compra en tienda y no tenemos su email | Segmento 2. La acción ocurre en caja (pedir el email), así que la lista es para el personal de tienda, no para una campaña. |
 | Sale el siguiente tomo de su saga | Disparador de journey. Exige un catálogo con la saga y el número de tomo de cada libro. |
 
+## 7. Respuestas a las preguntas abiertas del boceto
+
+| Pregunta | Decisión |
+|---|---|
+| Varios teléfonos | Se guardan todos (tabla de teléfonos) y todos reciben lo mismo. |
+| Consentimiento por canal o por dirección | Por canal (email / SMS). |
+| Cómo se sabe que alguien "fue habitual" | 3 o más compras en total (ver la sección 4). |
+| Tickets anónimos | Se quedan en la fuente de caja, sin enlace; solo se cuentan. |
+| ¿Cuenta inscribirse a un evento? | Solo cuenta la **asistencia**. |
+
+**Pendiente de confirmar (contradicción detectada en la revisión):** el autor
+propone que quien quiera comunicaciones distintas se haga **dos cuentas**. Pero
+con la regla de identidad (pasada 3: mismo teléfono con emails distintos → se
+fusiona), dos cuentas con el mismo móvil acaban en **una sola persona**. Tampoco
+cuadra con la decisión 5b (guardar los dos emails "porque quizá quiere
+comunicaciones distintas"), ya que el consentimiento es por canal y no por
+dirección.
+
+## Origen del modelo
+
+El boceto (`docs/modelo-boceto.md`) lo dibujó Claude a partir de las decisiones
+del autor; el autor lo revisó y decidió usarlo como base en lugar de redibujarlo
+a mano. Hay que declararlo en el registro de IA.
+
 ## Pendiente
 
 - Reescribir el párrafo de decisión (`docs/decision.md`) con palabras propias.
 - Confirmar en Google Maps que no existe una "Librería Guindalera" real.
 - Verificar en el BOE el límite de descuento de la ley del precio fijo del libro.
-- Dibujar el modelo a mano partiendo de `docs/modelo-boceto.md`.
 - Guion del vídeo: al final, con todo lo demás terminado.

@@ -10,6 +10,7 @@
 ```mermaid
 erDiagram
     LECTOR ||--o{ LECTOR_EMAIL : "tiene"
+    LECTOR ||--o{ LECTOR_TELEFONO : "tiene"
     LECTOR ||--o{ CONSENTIMIENTO : "da"
     LECTOR ||--o{ INTERACCION : "hace"
     LECTOR ||--o{ ENLACE_FUENTE : "resuelve"
@@ -26,7 +27,6 @@ erDiagram
 
     LECTOR {
         bigint lector_id PK "lo crea el CRM, nunca cambia"
-        text telefono_norm
         text nombre
         text codigo_postal
         bigint merged_into FK "si fue fusionado, apunta al superviviente"
@@ -34,6 +34,11 @@ erDiagram
     }
     LECTOR_EMAIL {
         text email_norm PK
+        bigint lector_id FK
+        boolean principal
+    }
+    LECTOR_TELEFONO {
+        text telefono_norm PK
         bigint lector_id FK
         boolean principal
     }
@@ -137,14 +142,13 @@ se escribe a mano.
   la limpieza ocurre al pasar a `LECTOR`.
 - Una fila de origen que no encaja con nadie crea su propio lector, y se cuenta.
 
-## Preguntas abiertas (para ti)
+## Preguntas resueltas (respuestas del autor)
 
-1. **Teléfono en `LECTOR`:** ¿uno solo o una tabla aparte, como los emails?
-   Si una persona da dos móviles, ¿qué pasa?
-2. **Consentimiento por canal o por dirección:** si alguien tiene dos emails y
-   solo dio permiso en uno, ¿basta con decir "email: otorgado"?
-3. **"Fue habitual":** ¿cómo se calcula para la etapa Dormido?
-4. **Tickets anónimos:** se quedan en `SRC_TPV_TICKET` sin enlace. ¿Te basta
-   para contarlos?
-5. **Asistencia:** ¿una inscripción sin asistencia es una interacción? ¿Cuenta
-   para salir de "Potencial"?
+1. **Varios teléfonos:** una persona puede tener varios; todos reciben lo mismo.
+   Tabla `LECTOR_TELEFONO`, como la de emails.
+2. **Consentimiento:** por canal (email / SMS), no por dirección concreta.
+3. **"Fue habitual" (para Dormido):** 3 o más compras en total, en cualquier momento.
+4. **Tickets anónimos:** se quedan en `SRC_TPV_TICKET` sin enlace y solo se cuentan.
+5. **Eventos:** solo cuenta la **asistencia**, no la inscripción.
+
+Ver `docs/decisiones.md` para las consecuencias de cada una.
