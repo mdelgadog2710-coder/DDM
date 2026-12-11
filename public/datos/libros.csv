@@ -1,0 +1,111 @@
+isbn,titulo,autor,genero,saga,tomo,fecha_publicacion
+9788490000014,Crónicas del Relojero 1,Héctor Valcárcel,Fantasía,Crónicas del Relojero,1,2023-05-26
+9788490000021,Crónicas del Relojero 2,Héctor Valcárcel,Fantasía,Crónicas del Relojero,2,2023-12-24
+9788490000038,Crónicas del Relojero 3,Héctor Valcárcel,Fantasía,Crónicas del Relojero,3,2024-06-20
+9788490000045,Crónicas del Relojero 4,Héctor Valcárcel,Fantasía,Crónicas del Relojero,4,2025-01-07
+9788490000052,Crónicas del Relojero 5,Héctor Valcárcel,Fantasía,Crónicas del Relojero,5,2026-12-15
+9788490000069,Inspectora Lasheras 1,Irene Lasheras,Novela negra,Inspectora Lasheras,1,2022-08-14
+9788490000076,Inspectora Lasheras 2,Irene Lasheras,Novela negra,Inspectora Lasheras,2,2023-04-13
+9788490000083,Inspectora Lasheras 3,Irene Lasheras,Novela negra,Inspectora Lasheras,3,2023-11-24
+9788490000090,Inspectora Lasheras 4,Irene Lasheras,Novela negra,Inspectora Lasheras,4,2024-07-31
+9788490000106,Inspectora Lasheras 5,Irene Lasheras,Novela negra,Inspectora Lasheras,5,2025-03-14
+9788490000113,Inspectora Lasheras 6,Irene Lasheras,Novela negra,Inspectora Lasheras,6,2027-01-20
+9788490000120,La Casa de las Mareas 1,Celia Montoro,Novela histórica,La Casa de las Mareas,1,2022-07-25
+9788490000137,La Casa de las Mareas 2,Celia Montoro,Novela histórica,La Casa de las Mareas,2,2023-01-19
+9788490000144,La Casa de las Mareas 3,Celia Montoro,Novela histórica,La Casa de las Mareas,3,2023-09-02
+9788490000151,Estación Órbita 1,Damián Urquiza,Ciencia ficción,Estación Órbita,1,2022-12-22
+9788490000168,Estación Órbita 2,Damián Urquiza,Ciencia ficción,Estación Órbita,2,2023-09-04
+9788490000175,Estación Órbita 3,Damián Urquiza,Ciencia ficción,Estación Órbita,3,2024-03-27
+9788490000182,Estación Órbita 4,Damián Urquiza,Ciencia ficción,Estación Órbita,4,2024-11-04
+9788490000199,Los Tejados de Madrid 1,Nerea Villalbilla,Infantil,Los Tejados de Madrid,1,2022-02-23
+9788490000205,Los Tejados de Madrid 2,Nerea Villalbilla,Infantil,Los Tejados de Madrid,2,2022-10-02
+9788490000212,Los Tejados de Madrid 3,Nerea Villalbilla,Infantil,Los Tejados de Madrid,3,2023-05-03
+9788490000229,El último verano del norte,Bruno Escalante,Ensayo,,,2021-09-06
+9788490000236,El mapa del norte,Adela Quintanar,Fantasía,,,2021-05-07
+9788490000243,El jardín de la Guindalera,Gloria Ibarrola,Ciencia ficción,,,2025-03-01
+9788490000250,El último verano de los tejados,Olegario Ruescas,Ensayo,,,2024-03-23
+9788490000267,El mapa de los vencidos,Olegario Ruescas,Novela negra,,,2026-07-23
+9788490000274,El silencio en la niebla,Gloria Ibarrola,Ensayo,,,2021-09-21
+9788490000281,El jardín de los vencidos,Irene Lasheras,Poesía,,,2020-06-16
+9788490000298,El viaje del relojero,Adela Quintanar,Poesía,,,2019-06-16
+9788490000304,La noche del último tren,Joaquín Berrocal,Romántica,,,2020-03-06
+9788490000311,El faro de cristal,Fermín Albacete,Fantasía,,,2022-03-31
+9788490000328,El mapa junto al río,Gloria Ibarrola,Ensayo,,,2022-09-12
+9788490000335,El faro junto al río,Mateo Carrascal,Novela histórica,,,2020-11-25
+9788490000342,La sombra del último tren,Lorena Aguirrebeña,Infantil,,,2022-08-29
+9788490000359,El jardín de sal,Mateo Carrascal,Fantasía,,,2020-10-02
+9788490000366,El invierno del norte,Joaquín Berrocal,Ensayo,,,2019-10-30
+9788490000373,El invierno de sal,Pilar Zurbano,Novela negra,,,2022-10-14
+9788490000380,El silencio de la Guindalera,Irene Lasheras,Infantil,,,2024-10-17
+9788490000397,La sombra de sal,Damián Urquiza,Poesía,,,2026-02-18
+9788490000403,El eco de cristal,Elvira Sotomayor,Ensayo,,,2025-01-07
+9788490000410,La memoria sin nombre,Irene Lasheras,Fantasía,,,2026-08-31
+9788490000427,El eco en la niebla,Bruno Escalante,Novela histórica,,,2024-01-28
+9788490000434,El jardín de papel,Fermín Albacete,Fantasía,,,2024-04-23
+9788490000441,El eco del norte,Nerea Villalbilla,Poesía,,,2020-02-13
+9788490000458,La noche de los vencidos,Celia Montoro,Ensayo,,,2022-03-26
+9788490000465,La herida en la niebla,Joaquín Berrocal,Ciencia ficción,,,2021-12-01
+9788490000472,La carta de los tejados,Lorena Aguirrebeña,Biografía,,,2019-04-14
+9788490000489,La carta junto al río,Elvira Sotomayor,Novela histórica,,,2021-11-03
+9788490000496,La noche de papel,Damián Urquiza,Biografía,,,2023-03-29
+9788490000502,El mapa de la Guindalera,Bruno Escalante,Fantasía,,,2019-05-09
+9788490000519,La herida de los tejados,Damián Urquiza,Ensayo,,,2025-10-19
+9788490000526,El faro del último tren,Nerea Villalbilla,Biografía,,,2026-08-29
+9788490000533,La ciudad del norte,Celia Montoro,Novela histórica,,,2021-04-02
+9788490000540,La carta de la Guindalera,Celia Montoro,Ensayo,,,2020-06-01
+9788490000557,El invierno del último tren,Elvira Sotomayor,Ensayo,,,2020-12-15
+9788490000564,La casa del último tren,Fermín Albacete,Fantasía,,,2021-02-13
+9788490000571,El silencio de papel,Irene Lasheras,Ciencia ficción,,,2020-12-01
+9788490000588,El faro de los vencidos,Gloria Ibarrola,Ciencia ficción,,,2019-08-22
+9788490000595,La casa sin nombre,Joaquín Berrocal,Novela histórica,,,2021-07-25
+9788490000601,El mapa entre líneas,Irene Lasheras,Infantil,,,2023-08-11
+9788490000618,El mapa de papel,Gloria Ibarrola,Novela negra,,,2019-08-03
+9788490000625,El viaje de cristal,Damián Urquiza,Novela histórica,,,2024-04-20
+9788490000632,El último verano de cristal,Gloria Ibarrola,Novela histórica,,,2020-03-29
+9788490000649,La memoria de papel,Damián Urquiza,Fantasía,,,2019-12-21
+9788490000656,El mapa de las mareas,Olegario Ruescas,Fantasía,,,2019-03-23
+9788490000663,El jardín del norte,Mateo Carrascal,Infantil,,,2022-12-07
+9788490000670,El último verano entre líneas,Nerea Villalbilla,Fantasía,,,2024-04-06
+9788490000687,La ciudad del relojero,Gloria Ibarrola,Novela histórica,,,2019-10-29
+9788490000694,La isla del relojero,Gloria Ibarrola,Novela negra,,,2026-04-14
+9788490000700,El eco entre líneas,Joaquín Berrocal,Poesía,,,2020-09-22
+9788490000717,El viaje de los tejados,Joaquín Berrocal,Romántica,,,2020-02-24
+9788490000724,La herida de las mareas,Héctor Valcárcel,Poesía,,,2023-10-31
+9788490000731,La herida sin nombre,Bruno Escalante,Romántica,,,2022-11-17
+9788490000748,La isla junto al río,Nerea Villalbilla,Ciencia ficción,,,2019-04-09
+9788490000755,La carta del relojero,Adela Quintanar,Novela negra,,,2026-06-05
+9788490000762,La herida de cristal,Nerea Villalbilla,Novela histórica,,,2025-08-23
+9788490000779,La isla sin nombre,Adela Quintanar,Ciencia ficción,,,2022-11-16
+9788490000786,El invierno del relojero,Pilar Zurbano,Ensayo,,,2025-04-26
+9788490000793,La ciudad de sal,Joaquín Berrocal,Biografía,,,2019-09-05
+9788490000809,La noche del norte,Olegario Ruescas,Romántica,,,2021-08-25
+9788490000816,La memoria de los vencidos,Héctor Valcárcel,Poesía,,,2021-06-18
+9788490000823,La noche bajo la lluvia,Irene Lasheras,Novela negra,,,2021-08-18
+9788490000830,La noche de los tejados,Elvira Sotomayor,Ciencia ficción,,,2022-09-21
+9788490000847,La carta del norte,Adela Quintanar,Novela histórica,,,2023-08-07
+9788490000854,La carta sin nombre,Celia Montoro,Novela negra,,,2021-10-18
+9788490000861,La isla del último tren,Fermín Albacete,Biografía,,,2025-04-05
+9788490000878,El jardín de cristal,Nerea Villalbilla,Novela negra,,,2024-10-18
+9788490000885,La sombra de los vencidos,Bruno Escalante,Romántica,,,2026-04-21
+9788490000892,El último verano del último tren,Fermín Albacete,Fantasía,,,2022-04-04
+9788490000908,La isla de los vencidos,Joaquín Berrocal,Novela histórica,,,2022-10-10
+9788490000915,La isla de las mareas,Celia Montoro,Infantil,,,2020-10-21
+9788490000922,La casa de papel,Bruno Escalante,Novela histórica,,,2026-06-15
+9788490000939,La ciudad de los vencidos,Damián Urquiza,Fantasía,,,2025-01-14
+9788490000946,La memoria bajo la lluvia,Lorena Aguirrebeña,Fantasía,,,2023-09-20
+9788490000953,El eco bajo la lluvia,Lorena Aguirrebeña,Novela histórica,,,2022-10-31
+9788490000960,El viaje de papel,Pilar Zurbano,Poesía,,,2023-10-28
+9788490000977,El invierno de los vencidos,Nerea Villalbilla,Infantil,,,2026-08-31
+9788490000984,El mapa de sal,Bruno Escalante,Romántica,,,2021-04-19
+9788490000991,La sombra de la Guindalera,Damián Urquiza,Romántica,,,2024-11-21
+9788490001004,La ciudad del último tren,Héctor Valcárcel,Infantil,,,2019-12-04
+9788490001011,El invierno de papel,Héctor Valcárcel,Ensayo,,,2021-04-14
+9788490001028,La memoria del último tren,Olegario Ruescas,Infantil,,,2024-02-22
+9788490001035,El silencio de los vencidos,Héctor Valcárcel,Ensayo,,,2025-03-16
+9788490001042,La sombra del norte,Lorena Aguirrebeña,Poesía,,,2026-08-28
+9788490001059,La casa de los vencidos,Irene Lasheras,Fantasía,,,2024-09-01
+9788490001066,La herida de ceniza,Adela Quintanar,Biografía,,,2022-01-13
+9788490001073,El viaje de la Guindalera,Fermín Albacete,Ensayo,,,2020-03-10
+9788490001080,El mapa de cristal,Celia Montoro,Infantil,,,2023-04-06
+9788490001097,El jardín sin nombre,Fermín Albacete,Ensayo,,,2021-05-12
+9788490001103,La memoria entre líneas,Héctor Valcárcel,Biografía,,,2023-05-27

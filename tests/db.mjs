@@ -9,11 +9,13 @@ export const MIGRACIONES = [
   "supabase/migrations/0002_identidad.sql",
   "supabase/migrations/0003_normalizacion.sql",
   "supabase/migrations/0004_resolucion.sql",
+  "supabase/migrations/0005_permisos_carga.sql",
+  "supabase/migrations/0006_quitar_permiso_servicio.sql",
 ];
 
 export async function baseVacia() {
   const db = new PGlite();
-  await db.exec("create role anon; create role authenticated;"); // existen en Supabase
+  await db.exec("create role anon; create role authenticated; create role service_role;"); // existen en Supabase
   for (const m of MIGRACIONES) await db.exec(readFileSync(m, "utf8"));
   return db;
 }

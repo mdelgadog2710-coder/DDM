@@ -8,8 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "datos": "node scripts/generar-datos.mjs && node scripts/csv-a-sql.mjs",
-    "informe": "node scripts/informe-resolucion.mjs"
+    "datos": "node scripts/generar-datos.mjs && node scripts/csv-a-sql.mjs && cp data/libros.csv data/eventos.csv data/web_altas.csv data/web_pedidos.csv data/tpv_tickets.csv data/eventos_inscripciones.csv public/datos/",
+    "informe": "node scripts/informe-resolucion.mjs",
+    "verificar-supabase": "node --env-file=.env.local scripts/verificar-supabase.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

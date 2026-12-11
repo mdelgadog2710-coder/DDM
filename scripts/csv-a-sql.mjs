@@ -66,7 +66,10 @@ export function insertFuenteSql(tabla, filas, columnas, tam = 500) {
 export function generarSeed() {
   return CARGAS.map(({ csv, tabla, cols }) => {
     const filas = leerCsv(csv);
-    const sql = tabla.startsWith("src_") ? insertFuenteSql(tabla, filas, cols) : insertSql(tabla, filas, cols);
+    let sql = tabla.startsWith("src_") ? insertFuenteSql(tabla, filas, cols) : insertSql(tabla, filas, cols);
+    // Las horas de los eventos vienen sin zona ("2024-03-18 19:00"): son hora de Madrid.
+    // Sin esto, Postgres las leería como UTC (una o dos horas de error).
+    if (tabla === "evento") sql = "set timezone = 'Europe/Madrid';\n" + sql + "reset timezone;\n";
     return { tabla, filas: filas.length, sql };
   });
 }

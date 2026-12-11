@@ -69,3 +69,11 @@ describe("parse_importe y parse_si_no", () => {
     for (const v of ["", "quizá", null]) expect(await f("parse_si_no", v)).toBeNull();
   });
 });
+
+it("las horas de los eventos se guardan como hora de Madrid, no UTC", async () => {
+  const { baseConDatos } = await import("./db.mjs");
+  const db = await baseConDatos();
+  // EV016: 2024-03-18 19:00 en Madrid (horario de invierno, UTC+1) = 18:00 UTC
+  const r = await uno(db, "select to_char(fecha at time zone 'UTC', 'YYYY-MM-DD HH24:MI') as utc from evento where evento_id = 'EV016'");
+  expect(r.utc).toBe("2024-03-18 18:00");
+});

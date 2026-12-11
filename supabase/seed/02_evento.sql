@@ -1,4 +1,5 @@
 -- Generado por scripts/csv-a-sql.mjs: 28 filas
+set timezone = 'Europe/Madrid';
 insert into evento (evento_id, tipo, titulo, autor, fecha) values
 ('EV016', 'presentacion', 'Presentación · Gloria Ibarrola', 'Gloria Ibarrola', '2024-03-18 19:00'),
 ('EV025', 'presentacion', 'Presentación · Adela Quintanar', 'Adela Quintanar', '2024-03-24 19:00'),
@@ -29,3 +30,4 @@ insert into evento (evento_id, tipo, titulo, autor, fecha) values
 ('EV023', 'firma', 'Firma · Joaquín Berrocal', 'Joaquín Berrocal', '2026-07-12 19:00'),
 ('EV006', 'club', 'Club de lectura · Damián Urquiza', 'Damián Urquiza', '2026-08-01 19:00')
 on conflict do nothing;
+reset timezone;
