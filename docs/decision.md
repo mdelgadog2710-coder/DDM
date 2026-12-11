@@ -29,7 +29,10 @@ tamaño real de su base.
 
 - Negocio y datos **inventados**. Ningún dato procede de una empresa real.
 - El nombre se eligió tras comprobar con una búsqueda web que no aparecía ninguna
-  "Librería Guindalera". Pendiente de confirmar en Google Maps.
+  "Librería Guindalera", y el autor lo confirmó en Google Maps (11 dic 2026).
+- **Al reescribirlo, corregir dos detalles que el CRM final cambió:** las fuentes son
+  cuatro, no tres (la web aporta altas de cuenta y pedidos por separado), y la
+  inscripción a eventos sí puede traer email (es opcional).
 - Se habla de "comunicaciones", no de "ofertas": en el sector del libro el
   descuento al público está limitado (ley del precio fijo; pendiente de verificar
   en el BOE).

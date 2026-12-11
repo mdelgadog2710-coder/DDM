@@ -13,6 +13,7 @@ const aud = (def) => filas(db, "select * from audiencia($1::jsonb)", [JSON.strin
 const n = async (sql) => Number((await uno(db, sql)).n);
 
 const SEG1 = { reglas: [{ campo: "etapa", op: "en", valor: ["potencial"] }] };
+const REACTIVACION = { reglas: [{ campo: "dias_sin_actividad", op: ">=", valor: 270 }] };
 const SEG2 = { reglas: [
   { campo: "compras_tienda", op: ">=", valor: 1 },
   { campo: "compras_web", op: "=", valor: 0 },
@@ -30,6 +31,12 @@ describe("audiencia(def)", () => {
     expect((await aud(SEG1)).length).toBe(await n("select count(*) n from v_lector where etapa = 'potencial' and canal_contacto is not null"));
     expect((await aud(SEG2)).length).toBe(await n(
       "select count(*) n from v_lector where compras_tienda >= 1 and compras_web = 0 and email is null and canal_contacto is not null"));
+  });
+
+  it("reactivación: con permiso, con actividad previa y ninguna en 9 meses (quien nunca tuvo actividad no entra)", async () => {
+    const r = await aud(REACTIVACION);
+    expect(r.length).toBe(await n("select count(*) n from v_lector where dias_sin_actividad >= 270 and canal_contacto is not null"));
+    expect(r.every((p) => p.ultima_actividad !== null && p.dias_sin_actividad >= 270)).toBe(true);
   });
 
   it("no hay forma de pedir a quien no tiene permiso", async () => {

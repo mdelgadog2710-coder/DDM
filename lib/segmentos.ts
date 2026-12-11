@@ -50,7 +50,7 @@ export function describir(r: Regla): string {
   return `${c.texto} ${OPERADORES[r.op]} ${r.valor}${c.unidad ? ` ${c.unidad}` : ""}`;
 }
 
-// Los dos segmentos del plan de activación (docs/decisiones.md §6)
+// Los dos segmentos del plan de activación (docs/plan-activacion.md)
 export const PLAN: { clave: string; nombre: string; para_que: string; def: Definicion }[] = [
   {
     clave: "potenciales",
@@ -59,9 +59,9 @@ export const PLAN: { clave: string; nombre: string; para_que: string; def: Defin
     def: { reglas: [{ campo: "etapa", op: "en", valor: ["potencial"] }] },
   },
   {
-    clave: "solo-tienda",
-    nombre: "Solo compran en tienda y no tenemos su email",
-    para_que: "Captación de identidad: SMS invitando a darse de alta con email a cambio de algo (avisos de novedades de sus sagas). Quien no tiene permiso no aparece: con esas personas solo se puede hablar en caja.",
-    def: { reglas: [{ campo: "compras_tienda", op: ">=", valor: 1 }, { campo: "compras_web", op: "=", valor: 0 }, { campo: "tiene_email", op: "=", valor: false }] },
+    clave: "reactivacion",
+    nombre: "Con permiso y sin actividad en 9 meses",
+    para_que: "Reactivación con final definido: dos mensajes en 30 días (novedades de los géneros que compraba e invitación al próximo evento). Quien no compre ni venga a un evento en 60 días deja de recibir comunicaciones de reactivación durante 12 meses.",
+    def: { reglas: [{ campo: "dias_sin_actividad", op: ">=", valor: 270 }] },
   },
 ];

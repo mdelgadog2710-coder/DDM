@@ -77,7 +77,8 @@ Las que se han corregido tras la revisión de Claude lo indican.
 | Elección | Papel |
 |---|---|
 | Potencial con permiso que nunca ha comprado | Segmento 1 |
-| Solo compra en tienda y no tenemos su email | Segmento 2. La acción ocurre en caja (pedir el email), así que la lista es para el personal de tienda, no para una campaña. |
+| ~~Solo compra en tienda y no tenemos su email~~ | Era el segmento 2. **Sustituido el 11 dic 2026** (ver §8): solo 12 de 134 personas tenían permiso. Queda como proceso en caja y como segmento guardado para seguir su evolución. |
+| Con permiso y sin actividad en 9 meses | **Segmento 2** desde el 11 dic 2026 (decisión del autor, opción B): reactivación con final definido. 88 personas. |
 | Sale el siguiente tomo de su saga | Disparador de journey. Exige un catálogo con la saga y el número de tomo de cada libro. |
 
 ## 7. Respuestas a las preguntas abiertas del boceto
@@ -143,7 +144,9 @@ Material para el log de IA, el plan de activación y el README. Cada punto dice 
 - **El 56 % de los tickets de caja (525 de 937) son anónimos.** Es el mayor agujero de datos del negocio; refuerza la acción "identificarse como socio antes de pagar".
 - Solo el 40,6 % de las personas (241 de 594) tiene permiso de contacto: es el techo real de cualquier campaña.
 
+**Resuelto el 11 dic 2026:** el autor eligió sustituir el segmento 2 por «con permiso y sin actividad en 9 meses» (88 personas) y confirmó en Google Maps que «Librería Guindalera» no existe. Escritos: `README.md`, `docs/modelo-datos.md`, `docs/plan-activacion.md` y el borrador de `docs/log-ia.md`.
+
 **Pendiente**
-- README para responsable de marketing, página del modelo de datos (con las 5 pasadas y sus cifras), log de IA, plan de activación como documento.
+- El autor: revisar el log de IA y escribir su apartado 4.
 - gitleaks sobre el historial antes de hacer público el repositorio; probar la URL en una ventana privada del móvil del usuario.
-- El usuario: reescribir `docs/decision.md` con sus palabras, comprobar "Librería Guindalera" en Google Maps, verificar la ley del precio fijo del libro en el BOE antes de mencionarla.
+- El usuario: reescribir `docs/decision.md` con sus palabras, verificar la ley del precio fijo del libro en el BOE antes de mencionarla.

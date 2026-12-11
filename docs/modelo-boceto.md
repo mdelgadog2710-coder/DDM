@@ -1,5 +1,8 @@
 # Boceto del modelo de datos · Librería Guindalera
 
+> **Histórico.** El modelo final está en [modelo-datos.md](modelo-datos.md). Este boceto se
+> conserva para ver cómo cambió (p. ej. la tarjeta de socio y las fusiones se añadieron después).
+
 > **BOCETO DE PARTIDA, hecho por Claude a partir de `docs/decisiones.md`.**
 > No es el modelo final. La guía pide que el modelo lo dibujes tú y que la IA lo
 > critique: úsalo como punto de partida, redibújalo a mano y cambia lo que no

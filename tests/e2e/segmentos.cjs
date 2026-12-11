@@ -19,7 +19,7 @@ const BASE = process.argv[2] || 'http://localhost:3123';
     const lineas = txt.replace(/^﻿/, '').trim().split(/\r\n/);
     return { filas: lineas.length - 1, cabecera: lineas[0], ejemplo: lineas[1], archivo: d.suggestedFilename() };
   };
-  for (const plan of ['potenciales', 'solo-tienda']) {
+  for (const plan of ['potenciales', 'reactivacion']) {
     await p.goto(`${BASE}/segmentos/nuevo?plan=${plan}`);
     const n0 = await recuento();
     const c0 = await csvFilas();
