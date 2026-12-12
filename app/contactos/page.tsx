@@ -109,10 +109,10 @@ async function Lista({ filtros }: { filtros: Promise<Filtros> }) {
             {filas.map((l) => (
               <tr key={l.lector_id} className="border-t border-stone-100 hover:bg-amber-50">
                 <td className="px-3 py-2 font-mono text-xs"><Link className="underline" href={`/contactos/${l.lector_id}`}>{codigo(l.lector_id)}</Link></td>
-                <td className="px-3 py-2">{l.nombre ?? <span className="text-zinc-400">sin nombre</span>} {l.revisar && <Revisar />}</td>
+                <td className="px-3 py-2">{l.nombre ?? <span className="text-zinc-600">sin nombre</span>} {l.revisar && <Revisar />}</td>
                 <td className="px-3 py-2 text-xs text-zinc-700">
-                  {l.email ?? "—"}{l.n_emails > 1 && <span className="text-zinc-400"> +{l.n_emails - 1}</span>}<br />
-                  {l.telefono ?? "—"}{l.n_telefonos > 1 && <span className="text-zinc-400"> +{l.n_telefonos - 1}</span>}
+                  {l.email ?? "—"}{l.n_emails > 1 && <span className="text-zinc-600"> +{l.n_emails - 1}</span>}<br />
+                  {l.telefono ?? "—"}{l.n_telefonos > 1 && <span className="text-zinc-600"> +{l.n_telefonos - 1}</span>}
                 </td>
                 <td className="px-3 py-2"><Etapa etapa={l.etapa} /></td>
                 <td className="px-3 py-2 text-right">{l.compras}</td>

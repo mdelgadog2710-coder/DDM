@@ -137,7 +137,7 @@ async function Ficha({ params }: { params: Promise<{ id: string }> }) {
               <span className="w-36 shrink-0 font-medium">{TIPOS[m.tipo]}</span>
               <span className="flex-1">{m.detalle.join(" · ")}</span>
               {m.importe > 0 && <span>{euros(m.importe)}</span>}
-              <span className="text-xs text-zinc-400" title={FUENTES[m.fuente]}>{m.ref}</span>
+              <span className="text-xs text-zinc-600" title={FUENTES[m.fuente]}>{m.ref}</span>
             </li>
           ))}
         </ol>
