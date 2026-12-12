@@ -42,7 +42,8 @@ const BASE = process.argv[2] || 'http://localhost:3123';
   console.log(`criteria change: ${a} -> ${b2} (adding "events attended >= 1")`);
 
   await p.goto(`${BASE}/quality`);
-  console.log('quality:', (await p.innerText('main')).match(/\d+ of [\d,]+ [a-z ]+/g));
+  await p.waitForSelector('[data-testid=calidad-1]');
+  console.log('quality:', (await p.innerText('main')).match(/[\d,]+ of [\d,]+ [a-z ]+/g));
   // the database rejects invalid definitions sent through the CSV URL
   const bad = await p.request.get(`${BASE}/segments/csv?def=${encodeURIComponent(JSON.stringify({ reglas: [{ campo: 'email', op: '=', valor: 1 }] }))}`);
   console.log('CSV with a field that is not allowed ->', bad.status(), (await bad.text()).slice(0, 80));
