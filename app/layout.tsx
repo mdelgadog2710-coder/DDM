@@ -18,9 +18,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es" className="h-full antialiased">
       <body className="flex min-h-full flex-col bg-stone-50 text-zinc-900">
-        <div className="bg-amber-200 px-4 py-1 text-center text-xs text-amber-950">
-          Proyecto universitario · <strong>todos los datos son inventados</strong>: ninguna persona es real
-        </div>
         <header className="border-b border-stone-200 bg-white">
           <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
             <Link href="/" className="font-serif text-lg font-semibold">
@@ -35,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">{children}</main>
         <footer className="border-t border-stone-200 py-3 text-center text-xs text-zinc-500">
-          Librería Guindalera es un negocio inventado · Código:{" "}
+          Negocio y datos inventados: ninguna persona es real · Código:{" "}
           <a className="underline" href="https://github.com/mdelgadog2710-coder/DDM">GitHub</a>
         </footer>
       </body>
