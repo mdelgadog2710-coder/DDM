@@ -1,8 +1,8 @@
 "use server";
-// Acciones del servidor para el constructor de segmentos. Cualquiera puede
-// llamarlas (no hay inicio de sesión), así que no confían en lo que reciben:
-// la base valida la definición (condicion_segmento) y solo permite leer la
-// audiencia con permiso y guardar definiciones, nunca escribir datos de personas.
+// Server actions for the segment builder. Anyone can call them (there is no
+// login), so they do not trust what they receive: the database validates the
+// definition (condicion_segmento) and only allows reading the consented audience
+// and saving definitions, never writing people's data.
 import { supabase } from "@/lib/supabase";
 import type { Definicion } from "@/lib/segmentos";
 
@@ -19,7 +19,7 @@ export async function contar(def: Definicion): Promise<Recuento> {
 
 export async function guardar(nombre: string, def: Definicion): Promise<{ id: number } | { error: string }> {
   const limpio = nombre.trim().slice(0, 80);
-  if (!limpio) return { error: "Ponle un nombre al segmento" };
+  if (!limpio) return { error: "Give the segment a name" };
   const r = await supabase.from("segmento").insert({ nombre: limpio, definicion: def }).select("segmento_id").single();
   if (r.error) return { error: r.error.message };
   return { id: r.data.segmento_id };

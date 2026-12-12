@@ -4,11 +4,11 @@ import { PLAN, type Definicion } from "@/lib/segmentos";
 import { Cargando } from "@/components/insignias";
 import { Editor } from "../editor";
 
-export default function Page({ searchParams }: PageProps<"/segmentos/nuevo">) {
+export default function Page({ searchParams }: PageProps<"/segments/new">) {
   return (
     <>
-      <Link href="/segmentos" className="text-sm text-zinc-600 underline">← Segmentos</Link>
-      <h1 className="mb-4 mt-2 text-2xl font-semibold">Nuevo segmento</h1>
+      <Link href="/segments" className="text-sm text-zinc-600 underline">← Segments</Link>
+      <h1 className="mb-4 mt-2 text-2xl font-semibold">New segment</h1>
       <Suspense fallback={<Cargando />}>
         <Inicio parametros={searchParams} />
       </Suspense>

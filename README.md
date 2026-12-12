@@ -1,86 +1,87 @@
 # Librería Guindalera · CRM
 
-**Web:** <https://ddm-six.vercel.app> (sin inicio de sesión) · Proyecto universitario: **el negocio
-y todos los datos son inventados.**
+**Live site:** <https://ddm-six.vercel.app> (no login) · University project: **the business and
+all the data are invented.**
 
-## El negocio y el problema
+## The business and the problem
 
-Librería Guindalera es una librería de barrio de Madrid con tienda, web y un programa de
-presentaciones y clubes de lectura. Sus clientes están repartidos en cuatro sitios que no se
-hablan: las altas de la web, los pedidos web, la caja de la tienda (tarjeta de socio) y las
-inscripciones a eventos. La misma lectora puede contar como tres personas, nadie sabe quién dio
-permiso para recibir qué, y cada novedad se envía a toda la lista. Este CRM une las cuatro
-fuentes en **una ficha por persona**, con su historial, su etapa y sus permisos, y construye
-audiencias que solo incluyen a quien puede recibirlas.
+Librería Guindalera is a neighbourhood bookshop in Madrid with a physical shop, a website and a
+programme of author talks and book clubs. Its customers are spread across four places that do not
+talk to each other: website sign-ups, web orders, the shop till (member card) and event
+registrations. The same reader can count as three people, nobody knows who gave permission to
+receive what, and every new release is sent to the whole list. This CRM merges the four sources
+into **one record per person**, with their history, lifecycle stage and consents, and builds
+audiences that only include people who may receive them.
 
-## El modelo, en un diagrama
+## The model, in one diagram
 
 ```mermaid
 flowchart LR
-  A[Altas web] --> R{Regla de identidad}
-  P[Pedidos web] --> R
-  T[Caja · tarjeta de socio] --> R
-  E[Inscripciones a eventos] --> R
-  R --> L[Lector · CRM-00123]
-  L --- C[Permisos por canal]
-  L --- I[Compras, asistencias, altas]
-  L --> S[Segmentos: reglas, no listas]
+  A[Web sign-ups] --> R{Identity rule}
+  P[Web orders] --> R
+  T[Till · member card] --> R
+  E[Event registrations] --> R
+  R --> L[Reader · CRM-00123]
+  L --- C[Consent per channel]
+  L --- I[Purchases, attendance, sign-ups]
+  L --> S[Segments: rules, not lists]
 ```
 
-Detalle de tablas, claves y relaciones: [docs/modelo-datos.md](docs/modelo-datos.md).
+Tables, keys and relationships in detail: [docs/data-model.md](docs/data-model.md).
 
-## La regla de identidad, en cinco líneas
+## The identity rule, in five lines
 
-1. **Mismo email** → es la misma persona (1.533 filas).
-2. **Misma tarjeta de socio o mismo móvil** → la misma persona (852).
-3. **Mismo móvil pero otro email** → se une, pero **se marca para revisar** (13).
-4. **Solo coincide el nombre** → **no se une**: dos fichas y una pareja en la cola de revisión (58).
-5. **Nada coincide** → persona nueva (564).
+1. **Same email** → same person (1,533 rows).
+2. **Same member card or same mobile** → same person (852).
+3. **Same mobile but a different email** → merged, but **flagged for review** (13).
+4. **Only the name matches** → **not merged**: two records and a pair in the review queue (58).
+5. **Nothing matches** → new person (564).
 
-Unir no borra nada y se puede deshacer. Se puede ver en la pantalla *Identidad y revisión* y en
-cada ficha, fila por fila.
+Merging deletes nothing and can be undone. It can be seen on the *Identity and review* screen and
+on every record, row by row.
 
-## Los seis números de calidad
+## The six data-quality numbers
 
-| | Cifra | De |
+| | Figure | Out of |
 |---|---:|---:|
-| Personas con un email utilizable | 415 (69,9 %) | 594 personas |
-| Personas con permiso de contacto | 241 (40,6 %) | 594 personas |
-| Filas reconocidas como alguien ya conocido | 2.398 (79,4 %) | 3.020 filas enlazadas |
-| Filas de origen sin resolver | 16 (0,5 %) | 3.036 filas identificables |
-| Personas sin ninguna interacción en 24 meses | 125 (21 %) | 594 personas |
-| Personas que no se pueden contactar por ningún canal | 353 (59,4 %) | 594 personas |
+| People with a usable email | 415 (69.9%) | 594 people |
+| People with contact consent | 241 (40.6%) | 594 people |
+| Rows recognised as someone already known | 2,398 (79.4%) | 3,020 linked rows |
+| Unresolved source rows | 16 (0.5%) | 3,036 identifiable rows |
+| People with no interaction in 24 months | 125 (21%) | 594 people |
+| People who cannot be contacted on any channel | 353 (59.4%) | 594 people |
 
-Además, **525 de 937 tickets de caja (56 %) se pagaron sin tarjeta de socio**: no sabemos de
-quién son. Es el mayor agujero de datos de la librería. Cifras en vivo en la pantalla *Calidad de
-datos*.
+In addition, **525 of 937 till receipts (56%) were paid without a member card**: we do not know
+whose they are. It is the bookshop's biggest data gap. Live figures on the *Data quality* screen.
 
-## Activación
+## Activation
 
-Dos segmentos funcionando y un disparador, explicados en [docs/plan-activacion.md](docs/plan-activacion.md):
-potenciales con permiso que nunca han comprado (84), personas con permiso y sin actividad en
-9 meses (88), y el aviso «sale el siguiente tomo de tu saga», con su grupo de control.
+Two working segments and one trigger, explained in [docs/activation-plan.md](docs/activation-plan.md):
+consented prospects who have never bought (84), consented people with no activity in 9 months (88),
+and the "the next volume of your series is out" alert, with its control group.
 
-## Lo siguiente que construiría
+## What I would build next
 
-1. **Pedir el email en caja** al pasar la tarjeta de un socio que no lo tiene, y animar a
-   identificarse antes de pagar: es lo que más audiencia abre.
-2. **Registrar los envíos** en el CRM, para suprimir a quien no responde y medir contra el grupo
-   de control sin hacerlo a mano.
-3. **Resolver la cola de revisión** desde la pantalla (unir o descartar cada pareja), con
-   registro de quién decidió.
+1. **Ask for the email at the till** when scanning the card of a member who has not given one, and
+   encourage customers to identify themselves before paying: this opens up the most audience.
+2. **Log sends** in the CRM, to suppress people who do not respond and to measure against the
+   control group without doing it by hand.
+3. **Resolve the review queue** from the screen (merge or dismiss each pair), recording who decided.
 
 ---
 
-### Para quien revise el código
+### For code reviewers
 
-- Next.js 16 + TypeScript + Tailwind (en Vercel), Supabase (Postgres). La web solo usa la clave
-  **pública**; la base solo le deja leer y guardar definiciones de segmentos.
-- `supabase/` esquema y migraciones (la limpieza y la regla de identidad están en SQL, dentro de
-  la base: se ejecutan donde están los datos, de forma repetible). `scripts/` generador de datos
-  y cargadores. `app/` las pantallas. `docs/` decisiones, modelo, plan de activación y log de IA.
-- Comprobaciones: `npm test` (38 pruebas sobre una copia local de la base, incluida la regla de
-  identidad contra la «verdad» del generador) y `npm run verificar-supabase` (la base real coincide
-  con la copia local y la clave pública no puede escribir).
-- Hecho con ayuda de IA (Claude Code), que escribió el código y los commits bajo la dirección del
-  autor: ver [docs/log-ia.md](docs/log-ia.md).
+- Next.js 16 + TypeScript + Tailwind (on Vercel), Supabase (Postgres). The site only uses the
+  **publishable** key; the database only lets it read and save segment definitions.
+- `supabase/` schema and migrations (cleaning and the identity rule are written in SQL inside the
+  database: they run where the data lives, repeatably). `scripts/` data generator and loaders.
+  `app/` the screens. `docs/` decisions, data model, activation plan and AI log.
+- Table, column and function names, and comments inside the SQL and scripts, are in Spanish
+  (`lector` = reader, `etapa` = stage, `consentimiento` = consent, `segmento` = segment): renaming
+  the database objects would mean rebuilding the database. Everything shown on screen is in English.
+- Checks: `npm test` (38 tests on a local copy of the database, including the identity rule
+  against the generator's "ground truth") and `npm run verificar-supabase` (the live database
+  matches the local copy and the publishable key cannot write).
+- Built with AI assistance (Claude Code), which wrote the code and commits under the author's
+  direction: see [docs/ai-log.md](docs/ai-log.md).

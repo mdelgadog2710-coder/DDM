@@ -4,19 +4,19 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Librería Guindalera · CRM",
-  description: "CRM de una librería de barrio inventada. Todos los datos son ficticios.",
+  description: "CRM for a fictional neighbourhood bookshop. All data is invented.",
 };
 
 const MENU = [
-  { href: "/contactos", texto: "Contactos" },
-  { href: "/identidad", texto: "Identidad y revisión" },
-  { href: "/segmentos", texto: "Segmentos" },
-  { href: "/calidad", texto: "Calidad de datos" },
+  { href: "/contacts", texto: "Contacts" },
+  { href: "/identity", texto: "Identity and review" },
+  { href: "/segments", texto: "Segments" },
+  { href: "/quality", texto: "Data quality" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className="h-full antialiased">
+    <html lang="en" className="h-full antialiased">
       <body className="flex min-h-full flex-col bg-stone-50 text-zinc-900">
         <header className="border-b border-stone-200 bg-white">
           <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">{children}</main>
         <footer className="border-t border-stone-200 py-3 text-center text-xs text-zinc-500">
-          Negocio y datos inventados: ninguna persona es real · Código:{" "}
+          Invented business and data: no person is real · Code:{" "}
           <a className="underline" href="https://github.com/mdelgadog2710-coder/DDM">GitHub</a>
         </footer>
       </body>

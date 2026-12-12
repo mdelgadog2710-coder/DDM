@@ -7,10 +7,10 @@ import type { Definicion } from "@/lib/segmentos";
 import { Cargando } from "@/components/insignias";
 import { Editor } from "../editor";
 
-export default function Page({ params }: PageProps<"/segmentos/[id]">) {
+export default function Page({ params }: PageProps<"/segments/[id]">) {
   return (
     <>
-      <Link href="/segmentos" className="text-sm text-zinc-600 underline">← Segmentos</Link>
+      <Link href="/segments" className="text-sm text-zinc-600 underline">← Segments</Link>
       <Suspense fallback={<Cargando />}>
         <Guardado params={params} />
       </Suspense>
@@ -28,11 +28,11 @@ async function Guardado({ params }: { params: Promise<{ id: string }> }) {
     <>
       <h1 className="mt-2 text-2xl font-semibold">{s.nombre}</h1>
       <p className="mb-4 text-sm text-zinc-600">
-        Guardado el {diaHora(s.creado)}. Se ha guardado la regla, no la lista: la cifra de abajo se acaba de calcular con
-        los datos de hoy. · <a className="underline" href={`/segmentos/csv?id=${s.segmento_id}`}>CSV de este segmento</a>
+        Saved on {diaHora(s.creado)}. The rule was saved, not the list: the figure below has just been calculated with
+        today’s data. · <a className="underline" href={`/segments/csv?id=${s.segmento_id}`}>CSV for this segment</a>
       </p>
       <details className="mb-4 text-xs text-zinc-600">
-        <summary className="cursor-pointer">Definición guardada (JSON)</summary>
+        <summary className="cursor-pointer">Saved definition (JSON)</summary>
         <pre className="mt-1 overflow-x-auto rounded bg-stone-100 p-2">{JSON.stringify(s.definicion, null, 2)}</pre>
       </details>
       <Editor inicial={s.definicion} nombreInicial={s.nombre} guardadoId={s.segmento_id} />

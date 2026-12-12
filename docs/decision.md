@@ -1,38 +1,32 @@
-# Decisión de negocio · Librería Guindalera
+# Business decision · Librería Guindalera
 
-> **BORRADOR.** Redactado por Claude a partir de las respuestas del autor del proyecto.
-> Pendiente de reescribir con palabras propias y de añadir las cifras reales
-> cuando el CRM las calcule. Dejarlo anotado en el registro de IA.
+> **DRAFT.** Written by Claude from the project author's answers. To be rewritten in the
+> author's own words and to include the real figures calculated by the CRM. Record this in the AI log.
 
-**Librería Guindalera** es una librería independiente (ficticia) del barrio de la
-Guindalera, en Madrid, con tienda física, venta online y un programa de
-presentaciones y firmas de autor. Hoy sus clientes viven en tres listas que no se
-cruzan: los pedidos de la web, identificados por email; las compras en caja con la
-tarjeta de lector, identificadas por un número de tarjeta; y las inscripciones a
-eventos, que solo recogen nombre y teléfono. Una misma lectora que compra online,
-asiste a una presentación y paga en tienda con su tarjeta cuenta como tres
-personas distintas, así que la librería no sabe cuántos lectores tiene en
-realidad. Tampoco puede saber si quien asiste a una presentación compra después el
-libro del autor, y por tanto decide a ciegas qué eventos repetir. Cuando anuncia
-una novedad, la envía a toda su lista: quien solo lee ensayo recibe el aviso de
-novela negra, y puede recibirlo también quien nunca dio permiso, porque cada canal
-recoge el consentimiento de forma distinta y nadie sabe quién autorizó qué, por qué
-canal ni cuándo. Un registro único por lector, que una su historial de compras, sus
-asistencias y su consentimiento, permitiría medir qué eventos generan ventas,
-avisar de cada novedad solo a quien le interesa y puede recibirla, y conocer el
-tamaño real de su base.
+**Librería Guindalera** is an independent (fictional) bookshop in the Guindalera neighbourhood of
+Madrid, with a physical shop, online sales and a programme of author talks and signings. Today its
+customers live in three lists that never meet: web orders, identified by email; till purchases with
+the reader card, identified by a card number; and event registrations, which only collect name and
+phone. A reader who buys online, attends an author talk and pays in the shop with her card counts
+as three different people, so the bookshop does not know how many readers it really has. Nor can it
+know whether someone who attends a talk later buys the author's book, so it decides blindly which
+events to repeat. When it announces a new release, it sends it to its whole list: someone who only
+reads essays gets the crime-fiction alert, and so may someone who never gave permission, because
+each channel collects consent differently and nobody knows who authorised what, on which channel or
+when. A single record per reader, joining their purchase history, attendance and consent, would let
+the bookshop measure which events generate sales, tell each new release only to those who are
+interested and may receive it, and know the real size of its base.
 
-<!-- Pendiente: añadir una frase con la cifra real, del tipo
-"de N registros en las tres fuentes, solo M son personas distintas". -->
+<!-- To do: add a sentence with the real figure, such as
+"of N records across the sources, only M are distinct people". -->
 
-## Notas
+## Notes
 
-- Negocio y datos **inventados**. Ningún dato procede de una empresa real.
-- El nombre se eligió tras comprobar con una búsqueda web que no aparecía ninguna
-  "Librería Guindalera", y el autor lo confirmó en Google Maps (11 dic 2026).
-- **Al reescribirlo, corregir dos detalles que el CRM final cambió:** las fuentes son
-  cuatro, no tres (la web aporta altas de cuenta y pedidos por separado), y la
-  inscripción a eventos sí puede traer email (es opcional).
-- Se habla de "comunicaciones", no de "ofertas": en el sector del libro el
-  descuento al público está limitado (ley del precio fijo; pendiente de verificar
-  en el BOE).
+- Business and data are **invented**. No data comes from a real company.
+- The name was chosen after a web search found no "Librería Guindalera", and the author confirmed
+  it on Google Maps (11 Dec 2026).
+- **When rewriting it, correct two details that the final CRM changed:** there are four sources, not
+  three (the website provides account sign-ups and orders separately), and event registration can
+  include an email (it is optional).
+- The text speaks of "communications", not "offers": in the book sector, discounts to the public are
+  limited (fixed book price law; still to be verified in the BOE, Spain's official gazette).

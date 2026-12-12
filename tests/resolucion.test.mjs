@@ -42,7 +42,7 @@ describe("cobertura", () => {
     // Recuento independiente a partir de las etiquetas de la verdad:
     const pedidosRotos = Object.entries(verdad.filas).filter(([k, f]) => k.startsWith("web_pedido:") && f.etiquetas.includes("email_roto")).length;
     const inscIncompletas = Object.entries(verdad.filas).filter(([k, f]) => k.startsWith("evento_inscripcion:") && f.etiquetas.includes("telefono_incompleto")).length;
-    const altasSinNada = Object.entries(verdad.filas).filter(([k, f]) => k.startsWith("web_alta:") && f.etiquetas.includes("email_roto")).length - 6; // 6 de ellas tienen teléfono (data/defectos.md)
+    const altasSinNada = Object.entries(verdad.filas).filter(([k, f]) => k.startsWith("web_alta:") && f.etiquetas.includes("email_roto")).length - 6; // 6 de ellas tienen teléfono (data/defects.md)
     expect(primera.sin_identificar).toBe(pedidosRotos + inscIncompletas + altasSinNada);
   });
 });

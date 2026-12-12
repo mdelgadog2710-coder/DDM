@@ -9,17 +9,17 @@ export function Etapa({ etapa }: { etapa: string }) {
   );
 }
 
-// Permiso de contacto: qué canal se puede usar (email tiene prioridad sobre SMS)
+// Contact consent: which channel can be used (email takes priority over SMS)
 export function Permiso({ canal, email, sms }: { canal: string | null; email: boolean; sms: boolean }) {
   if (!canal)
     return (
-      <span title="Sin permiso en ningún canal alcanzable: no entra en ninguna audiencia" className="inline-block rounded border border-zinc-300 px-2 py-0.5 text-xs text-zinc-500">
-        Sin permiso
+      <span title="No consent on any reachable channel: not included in any audience" className="inline-block rounded border border-zinc-300 px-2 py-0.5 text-xs text-zinc-500">
+        No consent
       </span>
     );
   const otros = canal === "email" && sms ? " (+SMS)" : canal === "sms" && email ? " (+email)" : "";
   return (
-    <span title="Canal que se usaría para contactar" className="inline-block rounded bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-900">
+    <span title="Channel that would be used to contact them" className="inline-block rounded bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-900">
       ✓ {canal === "email" ? "Email" : "SMS"}
       {otros}
     </span>
@@ -28,12 +28,12 @@ export function Permiso({ canal, email, sms }: { canal: string | null; email: bo
 
 export function Revisar() {
   return (
-    <span title="La ficha se formó con una regla de confianza media: conviene que una persona la revise" className="inline-block rounded bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-900">
-      ⚑ Revisar
+    <span title="This record was formed by a medium-confidence rule: a person should review it" className="inline-block rounded bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-900">
+      ⚑ Review
     </span>
   );
 }
 
-export function Cargando({ texto = "Cargando…" }: { texto?: string }) {
+export function Cargando({ texto = "Loading…" }: { texto?: string }) {
   return <p className="animate-pulse py-8 text-sm text-zinc-500">{texto}</p>;
 }

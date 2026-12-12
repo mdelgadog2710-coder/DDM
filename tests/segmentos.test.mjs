@@ -45,9 +45,9 @@ describe("audiencia(def)", () => {
   });
 
   it("rechaza campos y operadores que no están en la lista blanca", async () => {
-    await expect(aud({ reglas: [{ campo: "email", op: "=", valor: 1 }] })).rejects.toThrow(/Campo no permitido/);
-    await expect(aud({ reglas: [{ campo: "compras", op: "> 0 or true --", valor: 1 }] })).rejects.toThrow(/no válida/);
-    await expect(aud({ reglas: [{ campo: "compras", op: ">=", valor: "1" }] })).rejects.toThrow(/no válida/);
+    await expect(aud({ reglas: [{ campo: "email", op: "=", valor: 1 }] })).rejects.toThrow(/Field not allowed/);
+    await expect(aud({ reglas: [{ campo: "compras", op: "> 0 or true --", valor: 1 }] })).rejects.toThrow(/Invalid rule/);
+    await expect(aud({ reglas: [{ campo: "compras", op: ">=", valor: "1" }] })).rejects.toThrow(/Invalid rule/);
     await expect(aud({ nada: [] })).rejects.toThrow(/reglas/);
   });
 
