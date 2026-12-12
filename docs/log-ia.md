@@ -29,6 +29,7 @@ y yo lo acepté en lugar de dibujarlo a mano. Las decisiones del apartado 3 son 
 | El código de ficha (LG-00220) se confundía con el número de tarjeta de socio (LG-100045) | Mirando la captura de pantalla de una ficha |
 | El panel decía que cada venta anónima era «una persona que no conocemos»: puede ser un socio que no enseñó la tarjeta | Revisión del texto del panel |
 | Al proteger la función de resolución, quitó también el permiso al rol de servicio, que el script de carga necesitaba | Comprobando los permisos en la base antes de cargar |
+| Solo probó la web con el móvil en modo claro: en modo oscuro el fondo pasaba a negro y el texto de las tarjetas blancas casi no se veía | **Lo vi yo** mirando la web en mi dispositivo. Después, una medición de contraste en las 7 páginas en modo oscuro (mínimo 4,5:1 de la norma WCAG): todo por encima |
 
 **Lección:** casi todos se detectaron porque había algo independiente contra lo que comparar
 (la verdad del generador, una segunda forma de calcular, una captura). Lo que Claude afirma
