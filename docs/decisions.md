@@ -134,7 +134,9 @@ Material for the AI log, the activation plan and the README. Each point says **w
 
 **Resolved on 11 Dec 2026:** the author chose to replace segment 2 with "consented, no activity in 9 months" (88 people) and confirmed on Google Maps that "Librería Guindalera" does not exist. gitleaks found no secrets in the history.
 
+**Resolved on 12 Dec 2026:** the author made the repository public (checked without logging in: repository, README and the SQL link on the quality screen all open; 18 commits visible).
+
 **Pending**
 - The author: review the AI log and write its section 4; rewrite `docs/decision.md` in their own words; verify the fixed book price law in the BOE before mentioning it.
-- The author: make the repository public and test the URL in a private window on their phone.
+- The author: test the URL in a private window on their phone.
 - Video script: at the end, once everything else is finished.
