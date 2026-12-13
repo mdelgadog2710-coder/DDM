@@ -25,10 +25,10 @@ export default function Page({ searchParams }: PageProps<"/contacts">) {
 // Searches by CRM- code, LG- member card, email, mobile or name. An email or mobile may be a
 // record's secondary one, so the key tables are searched and the result is taken up
 // to the surviving record (v_raiz).
-async function idsQueCoinciden(q: string): Promise<number[] | null> {
+async function idsQueCoinciden(q: string): Promise<number[]> {
   const lg = q.match(/^crm-?0*(\d+)$/i);
   if (lg) return [Number(lg[1])];
-  let ids: number[] | null = null;
+  let ids: number[];
   if (/^lg-\d+$/i.test(q)) {
     // member card number
     ids = datos(await supabase.from("lector_tarjeta").select("lector_id").ilike("num_tarjeta", q)).map((r) => r.lector_id);
@@ -37,8 +37,16 @@ async function idsQueCoinciden(q: string): Promise<number[] | null> {
     ids = datos(await supabase.from("lector_email").select("lector_id").ilike("email_norm", `%${q.toLowerCase()}%`)).map((r) => r.lector_id);
   } else if (/^[+\d\s]{4,}$/.test(q)) {
     ids = datos(await supabase.from("lector_telefono").select("lector_id").like("telefono_norm", `%${q.replace(/\D/g, "")}%`)).map((r) => r.lector_id);
+  } else {
+    // search by name, compared the way the identity rule compares names (lower case,
+    // no accents: "jimenez" finds "Jiménez"), plus the name exactly as written
+    const n = q.replace(/\bm\.?ª/gi, "maria").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim() || q;
+    const [porNorma, porNombre] = await Promise.all([
+      supabase.from("lector").select("lector_id").ilike("nombre_norm", `%${n}%`).then(datos),
+      supabase.from("lector").select("lector_id").ilike("nombre", `%${q}%`).then(datos),
+    ]);
+    ids = [...new Set([...porNorma, ...porNombre].map((r) => r.lector_id))];
   }
-  if (ids === null) return null; // search by name
   if (ids.length === 0) return [];
   return datos(await supabase.from("v_raiz").select("raiz").in("lector_id", ids)).map((r) => r.raiz);
 }
@@ -51,7 +59,7 @@ async function Lista({ filtros }: { filtros: Promise<Filtros> }) {
   let consulta = supabase.from("v_lector").select("*", { count: "exact" });
   if (q) {
     const ids = await idsQueCoinciden(q);
-    consulta = ids === null ? consulta.ilike("nombre", `%${q}%`) : consulta.in("lector_id", ids.length ? ids : [-1]);
+    consulta = consulta.in("lector_id", ids.length ? ids : [-1]);
   }
   if (f.stage && ETAPAS[f.stage]) consulta = consulta.eq("etapa", f.stage);
   if (f.consent === "yes") consulta = consulta.not("canal_contacto", "is", null);
